@@ -1,7 +1,7 @@
 from openai import OpenAI
 import requests
 import json
-
+import os
 client = OpenAI(
     api_key="AIzaSyDoNbXh8XRpNcEusyl4JBEDcihqsa_ohLw",
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -9,6 +9,9 @@ client = OpenAI(
 
 API_KEY = "8945ddc77fc8942ce651c97546a12861"
 
+def run_commond(cmd:str) :
+    result = os.system(cmd)
+    return result
 
 def get_weather(city):
     url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
@@ -29,9 +32,11 @@ def get_weather(city):
 
 
 SYSTEM_PROMPT = """
-You are WeatherAgent.  
-If the user asks for weather of any city, call the function get_weather.  
-Otherwise answer normally.
+You are WeatherAgent.
+- If the user asks for weather of any city, call the function get_weather with the "city" parameter.
+- If the user asks to create a folder, call the function create_folder with the "folder_name" parameter.
+- Never attempt to run arbitrary shell commands.
+- Answer conversationally after tools return results.
 """
 
 
@@ -42,22 +47,36 @@ def run_agent(user_input):
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_input}
         ],
-        tools=[
-            {
-                "type": "function",
-                "function": {
-                    "name": "get_weather",
-                    "description": "Get current weather for a city",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "city": {"type": "string"}
-                        },
-                        "required": ["city"]
-                    }
-                }
+       tools_calls = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_weather",
+            "description": "Get current weather for a city",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {"type": "string"}
+                },
+                "required": ["city"]
             }
-        ]
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "create_folder",
+            "description": "Create a folder under the agent's safe base directory. Parameter: folder_name",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "folder_name": {"type": "string"}
+                },
+                "required": ["folder_name"]
+            }
+        }
+    }
+]
     )
 
     msg = response.choices[0].message

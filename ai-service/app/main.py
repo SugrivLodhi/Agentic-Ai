@@ -140,7 +140,7 @@ async def health_check(request: Request) -> dict[str, Any]:
 
     # OpenAI reachability (lightweight)
     try:
-        async with httpx.AsyncClient(timeout=5) as c:
+        async with httpx.AsyncClient(timeout=5, verify=False) as c:
             resp = await c.get("https://api.openai.com/v1/models", headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"})
         checks["openai"] = "ok" if resp.status_code == 200 else f"http_{resp.status_code}"
     except Exception as exc:

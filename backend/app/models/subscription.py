@@ -37,12 +37,12 @@ class Subscription(BaseModel):
     )
 
     plan: Mapped[SubscriptionPlan] = mapped_column(
-        Enum(SubscriptionPlan, name="subscription_plan_enum"),
+        Enum(SubscriptionPlan, name="subscriptionplan"),
         default=SubscriptionPlan.free,
         nullable=False,
     )
     status: Mapped[SubscriptionStatus] = mapped_column(
-        Enum(SubscriptionStatus, name="subscription_status_enum"),
+        Enum(SubscriptionStatus, name="subscriptionstatus"),
         default=SubscriptionStatus.active,
         nullable=False,
     )

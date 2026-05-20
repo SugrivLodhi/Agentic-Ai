@@ -51,13 +51,13 @@ class Candidate(BaseModel):
     )
 
     status: Mapped[CandidateStatus] = mapped_column(
-        Enum(CandidateStatus, name="candidate_status_enum"),
+        Enum(CandidateStatus, name="candidatestatus"),
         default=CandidateStatus.new,
         nullable=False,
         index=True,
     )
     source: Mapped[CandidateSource] = mapped_column(
-        Enum(CandidateSource, name="candidate_source_enum"),
+        Enum(CandidateSource, name="candidatesource"),
         default=CandidateSource.manual,
         nullable=False,
     )

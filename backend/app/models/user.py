@@ -31,7 +31,7 @@ class User(BaseModel):
     hashed_password: Mapped[str] = mapped_column(String(1024), nullable=False)
 
     role: Mapped[UserRole] = mapped_column(
-        Enum(UserRole, name="user_role_enum"),
+        Enum(UserRole, name="userrole"),
         default=UserRole.recruiter,
         nullable=False,
     )

@@ -59,13 +59,13 @@ class Job(BaseModel):
     )
 
     status: Mapped[JobStatus] = mapped_column(
-        Enum(JobStatus, name="job_status_enum"),
+        Enum(JobStatus, name="jobstatus"),
         default=JobStatus.draft,
         nullable=False,
         index=True,
     )
     job_type: Mapped[JobType] = mapped_column(
-        Enum(JobType, name="job_type_enum"),
+        Enum(JobType, name="jobtype"),
         default=JobType.full_time,
         nullable=False,
     )

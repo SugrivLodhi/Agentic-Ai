@@ -25,7 +25,7 @@ class Organization(BaseModel):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     plan_type: Mapped[PlanType] = mapped_column(
-        Enum(PlanType, name="plan_type_enum"),
+        Enum(PlanType, name="plantype"),
         default=PlanType.free,
         nullable=False,
     )

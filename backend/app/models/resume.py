@@ -47,7 +47,7 @@ class Resume(BaseModel):
     file_type: Mapped[str] = mapped_column(String(128), nullable=False)
 
     status: Mapped[ResumeStatus] = mapped_column(
-        Enum(ResumeStatus, name="resume_status_enum"),
+        Enum(ResumeStatus, name="resumestatus"),
         default=ResumeStatus.pending,
         nullable=False,
         index=True,
@@ -61,7 +61,7 @@ class Resume(BaseModel):
     )
 
     embedding_status: Mapped[EmbeddingStatus] = mapped_column(
-        Enum(EmbeddingStatus, name="embedding_status_enum"),
+        Enum(EmbeddingStatus, name="embeddingstatus"),
         default=EmbeddingStatus.pending,
         nullable=False,
     )

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
+import httpx
 import structlog
 import tiktoken
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -27,6 +28,8 @@ class EmbeddingService:
             model=settings.EMBEDDING_MODEL,
             openai_api_key=settings.OPENAI_API_KEY,
             chunk_size=BATCH_SIZE,
+            http_client=httpx.Client(verify=False),
+            http_async_client=httpx.AsyncClient(verify=False),
         )
         self._tokenizer = tiktoken.encoding_for_model("text-embedding-3-small")
 

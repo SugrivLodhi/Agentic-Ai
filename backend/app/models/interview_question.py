@@ -56,14 +56,14 @@ class InterviewQuestion(Base, TimestampMixin):
     )
 
     category: Mapped[QuestionCategory] = mapped_column(
-        Enum(QuestionCategory, name="question_category_enum"),
+        Enum(QuestionCategory, name="questioncategory"),
         nullable=False,
     )
     question: Mapped[str] = mapped_column(Text, nullable=False)
     sample_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     difficulty: Mapped[QuestionDifficulty] = mapped_column(
-        Enum(QuestionDifficulty, name="question_difficulty_enum"),
+        Enum(QuestionDifficulty, name="questiondifficulty"),
         default=QuestionDifficulty.medium,
         nullable=False,
     )

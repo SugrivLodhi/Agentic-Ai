@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import ssl
 from typing import Any, AsyncGenerator
 
+import httpx
 import structlog
 import tiktoken
 from langchain_openai import ChatOpenAI
@@ -13,15 +15,25 @@ from app.core.config import settings
 
 logger = structlog.get_logger(__name__)
 
+# Windows dev: bypass SSL cert chain issues
+_ssl_context = ssl.create_default_context()
+_ssl_context.check_hostname = False
+_ssl_context.verify_mode = ssl.CERT_NONE
+_http_client = httpx.AsyncClient(verify=False)
+
 
 class LLMService:
     def __init__(self) -> None:
-        self._openai = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
+        self._openai = AsyncOpenAI(
+            api_key=settings.OPENAI_API_KEY,
+            http_client=httpx.AsyncClient(verify=False),
+        )
         self._chat = ChatOpenAI(
             model=settings.LLM_MODEL,
             openai_api_key=settings.OPENAI_API_KEY,
             temperature=0.3,
             max_tokens=2048,
+            http_client=httpx.Client(verify=False),
         )
         self._tokenizer = tiktoken.encoding_for_model("gpt-4o-mini")
 

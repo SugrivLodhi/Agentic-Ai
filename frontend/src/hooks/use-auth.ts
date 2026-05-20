@@ -6,10 +6,12 @@ import { QUERY_KEYS, API_ROUTES } from '@/lib/constants';
 import { useAuthStore } from '@/store/auth-store';
 import { useUIStore } from '@/store/ui-store';
 import { parseApiError } from '@/lib/utils';
+import { getPostAuthRedirect } from '@/lib/auth-cookie';
 import type {
   TokenResponse,
   LoginRequest,
   RegisterRequest,
+  User,
 } from '@/types';
 
 export function useCurrentUser() {
@@ -51,7 +53,11 @@ export function useLogin() {
       setActiveOrganization(data.user.organization_id);
       queryClient.setQueryData(QUERY_KEYS.auth.me, data.user);
       toast.success('Welcome back!');
-      router.push('/dashboard');
+      const callbackUrl =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('callbackUrl')
+          : null;
+      router.replace(getPostAuthRedirect(callbackUrl));
     },
     onError: (error) => {
       toast.error(parseApiError(error));
@@ -80,7 +86,7 @@ export function useRegister() {
       setUser(data.user);
       setActiveOrganization(data.user.organization_id);
       toast.success('Account created successfully!');
-      router.push('/dashboard');
+      router.replace('/dashboard');
     },
     onError: (error) => {
       toast.error(parseApiError(error));
@@ -97,7 +103,7 @@ export function useLogout() {
     api.post(API_ROUTES.auth.logout).catch(() => {});
     logout();
     queryClient.clear();
-    router.push('/auth/login');
+    router.push('/login');
     toast.success('Logged out successfully');
   };
 }
@@ -130,7 +136,7 @@ export function useResetPassword() {
     },
     onSuccess: () => {
       toast.success('Password reset successfully. Please log in.');
-      router.push('/auth/login');
+      router.push('/login');
     },
     onError: (error) => {
       toast.error(parseApiError(error));

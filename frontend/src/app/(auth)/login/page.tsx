@@ -66,7 +66,7 @@ export default function LoginPage() {
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
               <Link
-                href="/auth/forgot-password"
+                href="/forgot-password"
                 className="text-xs text-primary hover:underline"
               >
                 Forgot password?
@@ -117,7 +117,7 @@ export default function LoginPage() {
       <CardFooter className="justify-center pt-0">
         <p className="text-sm text-muted-foreground">
           Don&apos;t have an account?{' '}
-          <Link href="/auth/register" className="text-primary font-medium hover:underline">
+          <Link href="/register" className="text-primary font-medium hover:underline">
             Sign up free
           </Link>
         </p>

@@ -4,6 +4,7 @@ import axios, {
   InternalAxiosRequestConfig,
 } from 'axios';
 import type { ApiError } from '@/types';
+import { clearAccessTokenCookie, setAccessTokenCookie } from '@/lib/auth-cookie';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000/api/v1';
 const AI_API_URL = process.env.NEXT_PUBLIC_AI_SERVICE_URL ?? 'http://localhost:8001/api/v1';
@@ -38,6 +39,7 @@ function getRefreshToken(): string | null {
 
 function clearAuthStorage(): void {
   if (typeof window !== 'undefined') {
+    clearAccessTokenCookie();
     localStorage.removeItem('auth-storage');
   }
 }
@@ -92,7 +94,7 @@ function addAuthInterceptor(instance: AxiosInstance): void {
         if (!refreshToken) {
           clearAuthStorage();
           if (typeof window !== 'undefined') {
-            window.location.href = '/auth/login';
+            window.location.href = '/login';
           }
           return Promise.reject(error);
         }
@@ -115,6 +117,7 @@ function addAuthInterceptor(instance: AxiosInstance): void {
               localStorage.setItem('auth-storage', JSON.stringify(parsed));
             }
           }
+          setAccessTokenCookie(newToken);
 
           onRefreshed(newToken);
           isRefreshing = false;
@@ -127,7 +130,7 @@ function addAuthInterceptor(instance: AxiosInstance): void {
           isRefreshing = false;
           clearAuthStorage();
           if (typeof window !== 'undefined') {
-            window.location.href = '/auth/login';
+            window.location.href = '/login';
           }
           return Promise.reject(error);
         }

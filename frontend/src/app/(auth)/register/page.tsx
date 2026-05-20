@@ -174,7 +174,7 @@ export default function RegisterPage() {
       <CardFooter className="justify-center pt-0">
         <p className="text-sm text-muted-foreground">
           Already have an account?{' '}
-          <Link href="/auth/login" className="text-primary font-medium hover:underline">
+          <Link href="/login" className="text-primary font-medium hover:underline">
             Sign in
           </Link>
         </p>

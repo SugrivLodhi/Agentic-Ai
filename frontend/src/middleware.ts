@@ -21,13 +21,15 @@ import { NextRequest, NextResponse } from 'next/server';
 // Routes that are always public
 const PUBLIC_PATHS = [
   '/',
-  '/auth/login',
-  '/auth/register',
-  '/auth/forgot-password',
-  '/auth/reset-password',
-  '/auth/verify-email',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password',
+  '/verify-email',
   '/unauthorized',
 ];
+
+const AUTH_PATHS = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email'];
 
 // Route prefixes that require authentication
 const PROTECTED_PREFIXES = ['/dashboard', '/jobs', '/candidates', '/upload', '/ai-search', '/chat', '/settings', '/billing'];
@@ -70,13 +72,13 @@ export function middleware(request: NextRequest): NextResponse {
   const authenticated = Boolean(token);
 
   // Redirect authenticated users away from auth pages
-  if (authenticated && pathname.startsWith('/auth/')) {
+  if (authenticated && AUTH_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
   // Guard protected routes
   if (isProtectedPath(pathname) && !authenticated) {
-    const loginUrl = new URL('/auth/login', request.url);
+    const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('callbackUrl', pathname);
     return NextResponse.redirect(loginUrl);
   }

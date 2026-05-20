@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { User } from '@/types';
+import { clearAccessTokenCookie, setAccessTokenCookie } from '@/lib/auth-cookie';
 
 interface Tokens {
   accessToken: string;
@@ -32,6 +33,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       setTokens: (tokens: Tokens) => {
+        setAccessTokenCookie(tokens.accessToken);
         set({ tokens });
       },
 
@@ -40,6 +42,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       logout: () => {
+        clearAccessTokenCookie();
         set({
           user: null,
           tokens: null,
@@ -50,6 +53,9 @@ export const useAuthStore = create<AuthStore>()(
 
       initializeFromStorage: () => {
         const state = get();
+        if (state.tokens?.accessToken) {
+          setAccessTokenCookie(state.tokens.accessToken);
+        }
         if (state.tokens && state.user) {
           set({ isAuthenticated: true, isLoading: false });
         } else {

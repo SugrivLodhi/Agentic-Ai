@@ -101,10 +101,10 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-3">
             <Button variant="ghost" asChild>
-              <Link href="/auth/login">Log in</Link>
+              <Link href="/login">Log in</Link>
             </Button>
             <Button asChild>
-              <Link href="/auth/register">Get Started Free</Link>
+              <Link href="/register">Get Started Free</Link>
             </Button>
           </div>
         </div>
@@ -131,12 +131,12 @@ export default function LandingPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" asChild className="gap-2">
-              <Link href="/auth/register">
+              <Link href="/register">
                 Start Free Today <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link href="/auth/login">View Demo</Link>
+              <Link href="/login">View Demo</Link>
             </Button>
           </div>
           <div className="mt-10 flex items-center justify-center gap-8 text-sm text-muted-foreground">
@@ -201,9 +201,9 @@ export default function LandingPage() {
             {(Object.entries(PLAN_FEATURES) as [string, typeof PLAN_FEATURES['free']][]).map(([key, plan]) => (
               <Card
                 key={key}
-                className={key === 'pro' ? 'border-primary shadow-lg relative' : ''}
+                className={key === 'professional' ? 'border-primary shadow-lg relative' : ''}
               >
-                {key === 'pro' && (
+                {key === 'professional' && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <Badge className="gap-1">
                       <Star className="h-3 w-3" /> Most Popular
@@ -236,10 +236,10 @@ export default function LandingPage() {
                   </ul>
                   <Button
                     className="w-full"
-                    variant={key === 'pro' ? 'default' : 'outline'}
+                    variant={key === 'professional' ? 'default' : 'outline'}
                     asChild
                   >
-                    <Link href={key === 'enterprise' ? '/contact' : '/auth/register'}>
+                    <Link href={key === 'enterprise' ? '/contact' : '/register'}>
                       {key === 'enterprise' ? 'Contact Sales' : 'Get Started'}
                     </Link>
                   </Button>
@@ -296,7 +296,7 @@ export default function LandingPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" asChild>
-                  <Link href="/auth/register">Start Free — No Credit Card</Link>
+                  <Link href="/register">Start Free — No Credit Card</Link>
                 </Button>
               </div>
             </div>

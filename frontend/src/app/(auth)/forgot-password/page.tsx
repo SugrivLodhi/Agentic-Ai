@@ -47,7 +47,7 @@ export default function ForgotPasswordPage() {
         </CardHeader>
         <CardContent>
           <Button asChild className="w-full">
-            <Link href="/auth/login">Back to Login</Link>
+            <Link href="/login">Back to Login</Link>
           </Button>
         </CardContent>
       </Card>
@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
           </Button>
         </form>
         <div className="mt-4 text-center">
-          <Link href="/auth/login" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/login" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-3 w-3" /> Back to login
           </Link>
         </div>

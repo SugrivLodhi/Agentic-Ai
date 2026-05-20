@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────
+# Qdrant Production Configuration
+# Mounted at /qdrant/config/production.yaml inside the container
+# ─────────────────────────────────────────────────────────────
+
+storage:
+  storage_path: /qdrant/storage
+  snapshots_path: /qdrant/snapshots
+  temp_path: /qdrant/temp
+
+  # Payload storage: in-memory for hot data, on-disk for cold
+  on_disk_payload: true
+
+  # WAL settings
+  wal:
+    wal_capacity_mb: 32
+    wal_segments_ahead: 0
+
+  # Performance: number of on-disk segments to keep open
+  mmap_threshold_kb: 1024
+
+service:
+  host: 0.0.0.0
+  http_port: 6333
+  grpc_port: 6334
+  max_request_size_mb: 32
+  max_workers: 0     # 0 = auto-detect (uses all available CPUs)
+  enable_cors: true
+  cors_allow_headers:
+    - "Authorization"
+    - "Content-Type"
+
+telemetry_disabled: true
+
+log_level: INFO
+
+# HNSW index defaults (can be overridden per collection)
+hnsw_index:
+  m: 16                    # Number of bi-directional links per node
+  ef_construct: 100        # Candidates at construction time
+  full_scan_threshold: 10000  # Switch to full scan below this vector count
+
+# Quantization: optional — reduces RAM usage at slight recall cost
+# quantization:
+#   scalar:
+#     type: int8
+#     quantile: 0.99
+#     always_ram: true
+
+# Cluster / distributed mode — disabled for single-node
+cluster:
+  enabled: false

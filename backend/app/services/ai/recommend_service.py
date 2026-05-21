@@ -1,0 +1,85 @@
+"""AI-powered product recommendation assistant."""
+
+from langchain_openai import ChatOpenAI
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.config import get_settings
+from app.repositories.product_repository import ProductRepository
+from app.schemas.product import ProductResponse
+from app.schemas.recommend import RecommendRequest, RecommendResponse
+from app.services.ai.qdrant_service import QdrantService
+
+
+class RecommendService:
+    def __init__(self) -> None:
+        self._repo = ProductRepository()
+        self._qdrant = QdrantService()
+        self._settings = get_settings()
+
+    async def recommend(self, session: AsyncSession, request: RecommendRequest) -> RecommendResponse:
+        query = (
+            f"Recommend instrument for {request.skill_level} player, "
+            f"budget under {request.budget} INR, genre: {request.music_genre}"
+        )
+        hits = self._qdrant.search(query, limit=10)
+
+        product_ids = list(dict.fromkeys(h["product_id"] for h in hits))
+        products = await self._product_repo.get_by_ids(session, product_ids)
+
+        # Filter by budget and sort by rating
+        filtered = [p for p in products if p.price <= request.budget]
+        filtered.sort(key=lambda p: (p.rating, -p.price), reverse=True)
+        top = filtered[:3]
+
+        if not top:
+            # Fallback: get all products within budget
+            all_products, _ = await self._repo.get_all(session, limit=50)
+            filtered = [p for p in all_products if p.price <= request.budget]
+            filtered.sort(key=lambda p: p.rating, reverse=True)
+            top = filtered[:3]
+
+        recommendations = [ProductResponse.model_validate(p) for p in top]
+        reasoning = self._generate_reasoning(request, recommendations)
+
+        return RecommendResponse(recommendations=recommendations, reasoning=reasoning)
+
+    def _generate_reasoning(self, request: RecommendRequest, products: list[ProductResponse]) -> str:
+        if not products:
+            return (
+                f"No instruments found within ₹{request.budget:,.0f} for {request.skill_level} "
+                f"{request.music_genre} players. Try increasing your budget."
+            )
+
+        if not self._settings.openai_api_key:
+            names = ", ".join(p.name for p in products)
+            return (
+                f"For a {request.skill_level} player interested in {request.music_genre} "
+                f"with a budget of ₹{request.budget:,.0f}, we recommend: {names}. "
+                f"These picks match your genre and skill level based on our catalog."
+            )
+
+        llm = ChatOpenAI(
+            model=self._settings.openai_model,
+            openai_api_key=self._settings.openai_api_key,
+            openai_api_base=self._settings.openai_base_url,
+            temperature=0.5,
+        )
+        product_details = "\n".join(
+            f"- {p.name} (₹{p.price}, {p.rating}★): {p.description[:150]}..."
+            for p in products
+        )
+        prompt = f"""You are a music gear expert. Explain why these instruments are good recommendations.
+Respond in {request.language}.
+
+User profile:
+- Budget: ₹{request.budget}
+- Skill level: {request.skill_level}
+- Genre: {request.music_genre}
+
+Recommended products:
+{product_details}
+
+Write 2-3 paragraphs explaining the recommendations."""
+
+        response = llm.invoke(prompt)
+        return response.content

@@ -21,6 +21,7 @@ class QdrantService:
         self._client = QdrantClient(
             url=self._settings.qdrant_url,
             api_key=self._settings.qdrant_api_key or None,
+            timeout=120,
         )
         self._collection = self._settings.qdrant_collection
 

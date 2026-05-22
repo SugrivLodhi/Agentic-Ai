@@ -8,6 +8,7 @@ export const useStore = create(
       recentlyViewed: [],
       language: 'en',
       chatHistory: [],
+      chatProductId: null,
 
       addToCompare: (product) => {
         const list = get().compareList;
@@ -37,6 +38,9 @@ export const useStore = create(
       },
 
       clearChat: () => set({ chatHistory: [] }),
+
+      setChatProductId: (productId) => set({ chatProductId: productId }),
+      clearChatProductId: () => set({ chatProductId: null }),
     }),
     {
       name: 'soundforge-store',

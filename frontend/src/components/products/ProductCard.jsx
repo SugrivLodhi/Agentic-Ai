@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import ProductImage from './ProductImage';
 
 export default function ProductCard({ product, onCompare }) {
   const { t } = useTranslation();
@@ -7,11 +8,11 @@ export default function ProductCard({ product, onCompare }) {
   return (
     <div className="card group overflow-hidden">
       <div className="aspect-[4/3] -mx-6 -mt-6 mb-4 overflow-hidden bg-surface-elevated">
-        <img
-          src={product.images?.[0] || 'https://via.placeholder.com/400x300?text=Instrument'}
+        <ProductImage
+          src={product.images?.[0]}
           alt={product.name}
+          category={product.category?.slug}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
         />
       </div>
 

@@ -17,9 +17,12 @@ router = APIRouter(tags=["AI"])
 
 
 @router.post("/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest) -> ChatResponse:
+async def chat(
+    request: ChatRequest,
+    session: AsyncSession = Depends(get_db),
+) -> ChatResponse:
     service = ChatService()
-    return await service.chat(request)
+    return await service.chat(session, request)
 
 
 @router.post("/semantic-search", response_model=SemanticSearchResponse)

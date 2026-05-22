@@ -6,7 +6,13 @@ Usage:
 """
 
 import asyncio
+import os
 import sys
+
+import certifi
+
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+os.environ.setdefault("REQUESTS_CA_BUNDLE", certifi.where())
 
 from sqlalchemy import select
 
@@ -17,9 +23,12 @@ from app.models.review import ProductReview
 from app.repositories.product_repository import ProductRepository
 from app.services.ai.qdrant_service import QdrantService
 
-# Public placeholder assets
-GLTF_SAMPLES = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0"
-AUDIO_SAMPLE = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+# Local product images (bundled in frontend/public/products — reliable offline)
+IMG = "/products"
+DEFAULT_AUDIO = os.getenv("AUDIO_SAMPLE_URL", "http://localhost:8000/static/audio/sample.mp3")
+
+# Khronos glTF samples via jsDelivr (CORS-friendly, stable URLs)
+GLTF_CDN = "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0"
 
 CATEGORIES = [
     {"name": "Guitars", "slug": "guitars", "description": "Acoustic and electric guitars"},
@@ -52,11 +61,8 @@ PRODUCTS = [
         },
         "tags": ["acoustic", "beginner", "warm tone", "fingerstyle", "bollywood"],
         "rating": 4.7,
-        "model_3d_url": f"{GLTF_SAMPLES}/Guitar/glTF-Binary/Guitar.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800",
-            "https://images.unsplash.com/photo-1550291652-6ea911470742?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/FlightHelmet/glTF-Binary/FlightHelmet.glb",
+        "images": [f"{IMG}/01-yamaha-guitar.jpg"],
     },
     {
         "name": "Fender Player Stratocaster Electric",
@@ -77,10 +83,8 @@ PRODUCTS = [
         },
         "tags": ["electric", "rock", "blues", "intermediate", "versatile"],
         "rating": 4.8,
-        "model_3d_url": f"{GLTF_SAMPLES}/Avocado/glTF-Binary/Avocado.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1564186597860-4a3a5595c5d8?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/Avocado/glTF-Binary/Avocado.glb",
+        "images": [f"{IMG}/02-fender-strat.jpg"],
     },
     {
         "name": "Yamaha P-45 Digital Piano",
@@ -101,10 +105,8 @@ PRODUCTS = [
         },
         "tags": ["keyboard", "piano", "beginner", "portable", "classical"],
         "rating": 4.6,
-        "model_3d_url": f"{GLTF_SAMPLES}/Box/glTF-Binary/Box.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1520523839897-bd055396f725?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/Box/glTF-Binary/Box.glb",
+        "images": [f"{IMG}/03-yamaha-piano.jpg"],
     },
     {
         "name": "Pearl Export EXX725S Drum Kit",
@@ -124,10 +126,8 @@ PRODUCTS = [
         },
         "tags": ["drums", "rock", "live", "intermediate", "band"],
         "rating": 4.5,
-        "model_3d_url": f"{GLTF_SAMPLES}/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1519892300169-c19878014daf?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb",
+        "images": [f"{IMG}/04-pearl-drums.jpg"],
     },
     {
         "name": "Stentor Student II Violin",
@@ -148,10 +148,8 @@ PRODUCTS = [
         },
         "tags": ["violin", "classical", "beginner", "meditation", "orchestral"],
         "rating": 4.4,
-        "model_3d_url": f"{GLTF_SAMPLES}/Duck/glTF-Binary/Duck.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1612225336001-3692a7801f8?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/Duck/glTF-Binary/Duck.glb",
+        "images": [f"{IMG}/05-stentor-violin.jpg"],
     },
     {
         "name": "Shure SM7B Studio Microphone",
@@ -172,10 +170,8 @@ PRODUCTS = [
         },
         "tags": ["microphone", "studio", "podcast", "vocals", "professional"],
         "rating": 4.9,
-        "model_3d_url": f"{GLTF_SAMPLES}/AntiqueCamera/glTF-Binary/AntiqueCamera.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1598488035139-bdbb2231fee4?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/AntiqueCamera/glTF-Binary/AntiqueCamera.glb",
+        "images": [f"{IMG}/06-shure-mic.jpg"],
     },
     {
         "name": "Korg Minilogue XD Synthesizer",
@@ -196,10 +192,8 @@ PRODUCTS = [
         },
         "tags": ["synthesizer", "electronic", "analog", "advanced", "production"],
         "rating": 4.7,
-        "model_3d_url": f"{GLTF_SAMPLES}/SciFiHelmet/glTF-Binary/SciFiHelmet.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1598653228710-28b311c7fe97?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/SciFiHelmet/glTF-Binary/SciFiHelmet.glb",
+        "images": [f"{IMG}/07-korg-synth.jpg"],
     },
     {
         "name": "Professional Tabla Set (Bayan + Dayan)",
@@ -220,10 +214,8 @@ PRODUCTS = [
         },
         "tags": ["tabla", "indian classical", "bollywood", "percussion", "devotional"],
         "rating": 4.6,
-        "model_3d_url": f"{GLTF_SAMPLES}/WaterBottle/glTF-Binary/WaterBottle.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/WaterBottle/glTF-Binary/WaterBottle.glb",
+        "images": [f"{IMG}/08-tabla-set.jpg"],
     },
     {
         "name": "Paloma Deluxe 9-Stop Harmonium",
@@ -244,10 +236,8 @@ PRODUCTS = [
         },
         "tags": ["harmonium", "indian classical", "meditation", "ghazal", "bhajan"],
         "rating": 4.5,
-        "model_3d_url": f"{GLTF_SAMPLES}/Lantern/glTF-Binary/Lantern.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/Lantern/glTF-Binary/Lantern.glb",
+        "images": [f"{IMG}/09-harmonium.jpg"],
     },
     {
         "name": "Ibanez SR400E Bass Guitar",
@@ -268,10 +258,8 @@ PRODUCTS = [
         },
         "tags": ["bass", "funk", "jazz", "intermediate", "band"],
         "rating": 4.6,
-        "model_3d_url": f"{GLTF_SAMPLES}/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
-        "images": [
-            "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800",
-        ],
+        "model_3d_url": f"{GLTF_CDN}/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+        "images": [f"{IMG}/10-ibanez-bass.jpg"],
     },
 ]
 
@@ -286,7 +274,16 @@ async def seed() -> None:
     async with AsyncSessionLocal() as session:
         existing = await session.execute(select(Product))
         if existing.scalars().first():
-            print("Database already seeded. Skipping.")
+            print("Products already seeded. Indexing Qdrant only...")
+            repo = ProductRepository()
+            all_products = await repo.get_all_for_embedding(session)
+            try:
+                qdrant = QdrantService()
+                await qdrant.index_all_products(session, all_products)
+                await session.commit()
+                print("Qdrant indexing complete.")
+            except Exception as exc:
+                print(f"Qdrant indexing skipped: {exc}")
             return
 
         category_map: dict[str, Category] = {}
@@ -306,7 +303,7 @@ async def seed() -> None:
                 price=pdata["price"],
                 description=pdata["description"],
                 specs=pdata["specs"],
-                audio_url=AUDIO_SAMPLE,
+                audio_url=DEFAULT_AUDIO,
                 model_3d_url=pdata["model_3d_url"],
                 images=pdata["images"],
                 tags=pdata["tags"],
@@ -338,10 +335,13 @@ async def seed() -> None:
         all_products = await repo.get_all_for_embedding(session)
 
         print("Indexing embeddings in Qdrant (this may take a minute on first run)...")
-        qdrant = QdrantService()
-        await qdrant.index_all_products(session, all_products)
-        await session.commit()
-        print("Qdrant indexing complete.")
+        try:
+            qdrant = QdrantService()
+            await qdrant.index_all_products(session, all_products)
+            await session.commit()
+            print("Qdrant indexing complete.")
+        except Exception as exc:
+            print(f"Qdrant indexing skipped: {exc}")
 
 
 async def main() -> None:

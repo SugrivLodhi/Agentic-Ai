@@ -1,14 +1,35 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { useStore } from '../../store/useStore';
 import VoiceSearch from '../search/VoiceSearch';
+import RelatedProductCards from './RelatedProductCards';
 
-export default function ChatWidget({ compact = false }) {
+const SUGGESTIONS = {
+  default: [
+    'Best guitar for beginners under ₹25000?',
+    'Compare Yamaha FG800 vs Fender Stratocaster',
+    'Keyboard for classical music practice',
+  ],
+  product: (name) => [
+    `Tell me about ${name}`,
+    `What are cheaper alternatives to ${name}?`,
+    `Compare ${name} with similar products`,
+  ],
+};
+
+export default function ChatWidget({ compact = false, productId: productIdProp = null, productName = null }) {
   const { t } = useTranslation();
-  const { language, chatHistory, addChatMessage } = useStore();
+  const { language, chatHistory, addChatMessage, chatProductId, compareList, recentlyViewed } = useStore();
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const activeProductId = productIdProp ?? chatProductId;
+  const contextProductIds = [
+    ...compareList.map((p) => p.id),
+    ...recentlyViewed.map((p) => p.id),
+  ].filter((id, index, arr) => id !== activeProductId && arr.indexOf(id) === index);
 
   const sendMessage = async (text) => {
     const message = text || input;
@@ -19,14 +40,16 @@ export default function ChatWidget({ compact = false }) {
     setLoading(true);
 
     try {
-      const history = chatHistory.slice(-6);
+      const history = chatHistory.slice(-8);
       const { data } = await api.chat({
         message,
         history,
         language,
+        product_id: activeProductId || null,
+        context_product_ids: contextProductIds.slice(0, 5),
       });
       addChatMessage({ role: 'assistant', content: data.answer, sources: data.sources });
-    } catch (err) {
+    } catch {
       addChatMessage({
         role: 'assistant',
         content: 'Sorry, I could not process your request. Please try again.',
@@ -41,13 +64,45 @@ export default function ChatWidget({ compact = false }) {
     sendMessage();
   };
 
+  const suggestions = productName
+    ? SUGGESTIONS.product(productName)
+    : SUGGESTIONS.default;
+
   return (
     <div className={`flex flex-col ${compact ? 'h-[400px]' : 'h-[600px]'}`}>
+      {activeProductId && productName && (
+        <div className="mb-3 flex items-center gap-2 text-xs bg-accent/10 border border-accent/30 rounded-lg px-3 py-2">
+          <span className="text-accent-light font-medium">Asking about:</span>
+          <span className="text-gray-200 truncate">{productName}</span>
+          {!productIdProp && (
+            <Link to={`/products/${activeProductId}`} className="ml-auto text-accent-light hover:underline shrink-0">
+              View product
+            </Link>
+          )}
+        </div>
+      )}
+
       <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-2">
         {chatHistory.length === 0 && (
-          <div className="text-center text-gray-500 py-8">
+          <div className="text-center text-gray-500 py-6">
             <p className="text-lg mb-2">🎸 Ask me anything about instruments</p>
-            <p className="text-sm">Try: "Best guitar for beginners?" or "Keyboard under ₹30000"</p>
+            <p className="text-sm mb-4">
+              {productName
+                ? `I know about ${productName} and can compare it with other products in our store.`
+                : 'Try asking about specs, prices, comparisons, or recommendations.'}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {suggestions.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => sendMessage(prompt)}
+                  className="text-xs px-3 py-1.5 rounded-full bg-surface-elevated border border-surface-border hover:border-accent/50 text-gray-300"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         {chatHistory.map((msg, i) => (
@@ -63,10 +118,8 @@ export default function ChatWidget({ compact = false }) {
               }`}
             >
               <p className="whitespace-pre-wrap">{msg.content}</p>
-              {msg.sources?.length > 0 && (
-                <div className="mt-2 pt-2 border-t border-surface-border text-xs text-gray-400">
-                  Sources: {msg.sources.map((s) => s.product_name).join(', ')}
-                </div>
+              {msg.role === 'assistant' && msg.sources?.length > 0 && (
+                <RelatedProductCards sources={msg.sources} excludeProductId={activeProductId} />
               )}
             </div>
           </div>
@@ -85,7 +138,11 @@ export default function ChatWidget({ compact = false }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={t('assistant.placeholder')}
+          placeholder={
+            productName
+              ? `Ask about ${productName} or compare with others...`
+              : t('assistant.placeholder')
+          }
           className="input-field flex-1"
           disabled={loading}
         />

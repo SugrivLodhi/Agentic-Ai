@@ -5,11 +5,12 @@ import { api } from '../api/client';
 import ModelViewer from '../components/viewer/ModelViewer';
 import AudioPlayer from '../components/audio/AudioPlayer';
 import { useStore } from '../store/useStore';
+import ChatWidget from '../components/chat/ChatWidget';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const { t } = useTranslation();
-  const { addToCompare, addRecentlyViewed } = useStore();
+  const { addToCompare, addRecentlyViewed, setChatProductId } = useStore();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -49,7 +50,7 @@ export default function ProductDetailPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="grid lg:grid-cols-2 gap-10">
         {/* 3D Viewer */}
-        <ModelViewer modelUrl={product.model_3d_url} className="h-[400px] lg:h-[500px]" />
+        <ModelViewer images={product.images} modelUrl={product.model_3d_url} className="h-[400px] lg:h-[500px]" />
 
         {/* Details */}
         <div>
@@ -82,7 +83,11 @@ export default function ProductDetailPage() {
             <button onClick={() => addToCompare(product)} className="btn-secondary">
               Add to Compare
             </button>
-            <Link to="/assistant" className="btn-primary">
+            <Link
+              to={`/assistant?product=${product.id}`}
+              onClick={() => setChatProductId(product.id)}
+              className="btn-primary"
+            >
               Ask AI About This
             </Link>
           </div>
@@ -131,6 +136,11 @@ export default function ProductDetailPage() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="mt-12 card">
+        <h3 className="font-display font-semibold text-lg mb-4">Ask AI About This Product</h3>
+        <ChatWidget compact productId={product.id} productName={product.name} />
       </div>
     </div>
   );

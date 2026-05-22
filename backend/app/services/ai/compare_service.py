@@ -1,12 +1,11 @@
 """Product comparison with AI-generated summary."""
 
-from langchain_openai import ChatOpenAI
 from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.config import get_settings
 from app.repositories.product_repository import ProductRepository
 from app.schemas.compare import CompareRequest, CompareResponse, SpecComparisonRow
 from app.schemas.product import ProductResponse
+from app.services.ai.openai_factory import create_chat_llm
 
 
 class CompareService:
@@ -31,7 +30,7 @@ class CompareService:
     def _generate_summary(
         self, product_a: ProductResponse, product_b: ProductResponse, language: str
     ) -> str:
-        if not self._settings.openai_api_key:
+        if not self._settings.openai_api_key or not self._settings.use_openai_llm:
             cheaper = product_a if product_a.price <= product_b.price else product_b
             pricier = product_b if product_a.price <= product_b.price else product_a
             return (
@@ -39,16 +38,13 @@ class CompareService:
                 f"**{product_b.name}** (₹{product_b.price:,.0f}, {product_b.rating}★).\n\n"
                 f"• **Budget pick**: {cheaper.name} saves ₹{abs(product_a.price - product_b.price):,.0f}\n"
                 f"• **Premium pick**: {pricier.name} for higher-end features\n"
-                f"• Compare specs side-by-side above for detailed differences.\n\n"
-                f"*(Set OPENAI_API_KEY for AI-generated comparison insights.)*"
+                f"• Compare specs side-by-side above for detailed differences."
             )
 
-        llm = ChatOpenAI(
-            model=self._settings.openai_model,
-            openai_api_key=self._settings.openai_api_key,
-            openai_api_base=self._settings.openai_base_url,
-            temperature=0.4,
-        )
+        llm = create_chat_llm(temperature=0.4)
+        if llm is None:
+            return self._local_summary(product_a, product_b)
+
         prompt = f"""Compare these two musical instruments for a shopper. Respond in {language}.
 
 Product A: {product_a.name} by {product_a.brand}
@@ -65,8 +61,21 @@ Tags: {', '.join(product_b.tags)}
 
 Write a concise comparison (3-4 paragraphs) covering sound/quality, value, best use cases, and a recommendation."""
 
-        response = llm.invoke(prompt)
-        return response.content
+        try:
+            response = llm.invoke(prompt)
+            return response.content
+        except Exception:
+            return self._local_summary(product_a, product_b)
+
+    def _local_summary(self, product_a: ProductResponse, product_b: ProductResponse) -> str:
+        cheaper = product_a if product_a.price <= product_b.price else product_b
+        pricier = product_b if product_a.price <= product_b.price else product_a
+        return (
+            f"**{product_a.name}** (₹{product_a.price:,.0f}, {product_a.rating}★) vs "
+            f"**{product_b.name}** (₹{product_b.price:,.0f}, {product_b.rating}★).\n\n"
+            f"The **{cheaper.name}** is the better value option, while the **{pricier.name}** "
+            f"offers premium features for serious players. Check the spec table above for a detailed side-by-side."
+        )
 
     async def compare(self, session: AsyncSession, request: CompareRequest) -> CompareResponse:
         products = await self._repo.get_by_ids(session, [request.product_id_a, request.product_id_b])

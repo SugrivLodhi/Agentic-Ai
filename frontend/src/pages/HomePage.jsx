@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import ProductCard from '../components/products/ProductCard';
+import ProductImage from '../components/products/ProductImage';
 import SemanticSearchBar from '../components/search/SemanticSearchBar';
 import RecommendForm from '../components/recommend/RecommendForm';
 import { useStore } from '../store/useStore';
@@ -88,9 +89,10 @@ export default function HomePage() {
                 to={`/products/${product.id}`}
                 className="card p-3 text-center hover:border-accent/50"
               >
-                <img
+                <ProductImage
                   src={product.images?.[0]}
                   alt={product.name}
+                  category={product.category?.slug}
                   className="w-full aspect-square object-cover rounded-lg mb-2"
                 />
                 <p className="text-xs font-medium line-clamp-2">{product.name}</p>

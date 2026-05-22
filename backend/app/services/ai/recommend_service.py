@@ -1,12 +1,11 @@
 """AI-powered product recommendation assistant."""
 
-from langchain_openai import ChatOpenAI
 from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.config import get_settings
 from app.repositories.product_repository import ProductRepository
 from app.schemas.product import ProductResponse
 from app.schemas.recommend import RecommendRequest, RecommendResponse
+from app.services.ai.openai_factory import create_chat_llm
 from app.services.ai.qdrant_service import QdrantService
 
 
@@ -24,7 +23,7 @@ class RecommendService:
         hits = self._qdrant.search(query, limit=10)
 
         product_ids = list(dict.fromkeys(h["product_id"] for h in hits))
-        products = await self._product_repo.get_by_ids(session, product_ids)
+        products = await self._repo.get_by_ids(session, product_ids)
 
         # Filter by budget and sort by rating
         filtered = [p for p in products if p.price <= request.budget]
@@ -50,7 +49,7 @@ class RecommendService:
                 f"{request.music_genre} players. Try increasing your budget."
             )
 
-        if not self._settings.openai_api_key:
+        if not self._settings.openai_api_key or not self._settings.use_openai_llm:
             names = ", ".join(p.name for p in products)
             return (
                 f"For a {request.skill_level} player interested in {request.music_genre} "
@@ -58,12 +57,10 @@ class RecommendService:
                 f"These picks match your genre and skill level based on our catalog."
             )
 
-        llm = ChatOpenAI(
-            model=self._settings.openai_model,
-            openai_api_key=self._settings.openai_api_key,
-            openai_api_base=self._settings.openai_base_url,
-            temperature=0.5,
-        )
+        llm = create_chat_llm(temperature=0.5)
+        if llm is None:
+            return self._local_reasoning(request, products)
+
         product_details = "\n".join(
             f"- {p.name} (₹{p.price}, {p.rating}★): {p.description[:150]}..."
             for p in products
@@ -81,5 +78,16 @@ Recommended products:
 
 Write 2-3 paragraphs explaining the recommendations."""
 
-        response = llm.invoke(prompt)
-        return response.content
+        try:
+            response = llm.invoke(prompt)
+            return response.content
+        except Exception:
+            return self._local_reasoning(request, products)
+
+    def _local_reasoning(self, request: RecommendRequest, products: list[ProductResponse]) -> str:
+        names = ", ".join(p.name for p in products)
+        return (
+            f"For a **{request.skill_level}** player into **{request.music_genre}** "
+            f"with a budget of **₹{request.budget:,.0f}**, these fit well: {names}. "
+            f"Each pick matches your genre and price range — open any product for specs and audio preview."
+        )

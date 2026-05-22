@@ -28,9 +28,12 @@ class Settings(BaseSettings):
     openai_base_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4o-mini"
     embedding_model: str = "text-embedding-3-small"
+    ssl_verify: bool = False  # Set true in production behind proper certs
+    use_openai_llm: bool = True  # Set false for instant offline catalog chat
 
     # Fallback local embeddings when OpenAI key is absent
     use_local_embeddings: bool = True
+    use_openai_embeddings: bool = False  # Set true once SSL/network allows embedding API
     local_embedding_model: str = "all-MiniLM-L6-v2"
 
     # CORS

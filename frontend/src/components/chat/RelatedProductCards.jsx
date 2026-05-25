@@ -1,10 +1,24 @@
 import ProductImage from '../products/ProductImage';
 
-function ProductLinkCard({ product, excludeProductId = null }) {
-  if (!product?.product_id || product.product_id === excludeProductId) {
-    return null;
-  }
+const RELATED_REQUEST =
+  /\b(similar|related|alternative|alternatives|other products|show me products|show similar|see similar|compare|recommend|cheaper options|other options|product options|which products|view products)\b/i;
 
+export function userWantsRelatedProducts(text) {
+  return RELATED_REQUEST.test(text || '');
+}
+
+export function filterRelatedSources(sources, excludeProductId = null) {
+  if (!sources?.length) return [];
+
+  return sources.filter(
+    (item, index, arr) =>
+      item.product_id &&
+      item.product_id !== excludeProductId &&
+      arr.findIndex((s) => s.product_id === item.product_id) === index
+  );
+}
+
+function ProductLinkCard({ product }) {
   const detailUrl = `/products/${product.product_id}`;
 
   return (
@@ -53,28 +67,30 @@ function ProductLinkCard({ product, excludeProductId = null }) {
   );
 }
 
-export default function RelatedProductCards({ sources, excludeProductId = null }) {
-  if (!sources?.length) return null;
-
-  const unique = sources.filter(
-    (item, index, arr) =>
-      item.product_id &&
-      item.product_id !== excludeProductId &&
-      arr.findIndex((s) => s.product_id === item.product_id) === index
+export function RelatedProductsPrompt({ onShow }) {
+  return (
+    <div className="mt-3 pt-3 border-t border-surface-border">
+      <button
+        type="button"
+        onClick={onShow}
+        className="text-xs text-accent-light hover:text-accent hover:underline transition-colors"
+      >
+        Do you want to see similar products?
+      </button>
+    </div>
   );
+}
 
+export default function RelatedProductCards({ sources, excludeProductId = null }) {
+  const unique = filterRelatedSources(sources, excludeProductId);
   if (!unique.length) return null;
 
   return (
     <div className="mt-3 pt-3 border-t border-surface-border">
-      <p className="text-xs text-gray-400 mb-2">Related products — opens in a new tab:</p>
+      <p className="text-xs text-gray-400 mb-2">Similar products — opens in a new tab:</p>
       <div className="space-y-2">
         {unique.map((product) => (
-          <ProductLinkCard
-            key={product.product_id}
-            product={product}
-            excludeProductId={excludeProductId}
-          />
+          <ProductLinkCard key={product.product_id} product={product} />
         ))}
       </div>
     </div>

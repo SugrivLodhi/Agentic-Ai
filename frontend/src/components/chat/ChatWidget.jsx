@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../api/client';
 import { useStore } from '../../store/useStore';
 import VoiceSearch from '../search/VoiceSearch';
-import RelatedProductCards from './RelatedProductCards';
+import RelatedProductCards, {
+  RelatedProductsPrompt,
+  filterRelatedSources,
+  userWantsRelatedProducts,
+} from './RelatedProductCards';
 
 const SUGGESTIONS = {
   default: [
@@ -24,6 +28,7 @@ export default function ChatWidget({ compact = false, productId: productIdProp =
   const { language, chatHistory, addChatMessage, chatProductId, compareList, recentlyViewed } = useStore();
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [revealedRelated, setRevealedRelated] = useState(() => new Set());
 
   const activeProductId = productIdProp ?? chatProductId;
   const contextProductIds = [
@@ -31,9 +36,22 @@ export default function ChatWidget({ compact = false, productId: productIdProp =
     ...recentlyViewed.map((p) => p.id),
   ].filter((id, index, arr) => id !== activeProductId && arr.indexOf(id) === index);
 
+  useEffect(() => {
+    if (chatHistory.length === 0) {
+      setRevealedRelated(new Set());
+    }
+  }, [chatHistory.length]);
+
+  const revealRelated = (messageIndex) => {
+    setRevealedRelated((prev) => new Set(prev).add(messageIndex));
+  };
+
   const sendMessage = async (text) => {
     const message = text || input;
     if (!message.trim()) return;
+
+    const assistantIndex = chatHistory.length + 1;
+    const autoRevealRelated = userWantsRelatedProducts(message);
 
     addChatMessage({ role: 'user', content: message });
     setInput('');
@@ -49,6 +67,11 @@ export default function ChatWidget({ compact = false, productId: productIdProp =
         context_product_ids: contextProductIds.slice(0, 5),
       });
       addChatMessage({ role: 'assistant', content: data.answer, sources: data.sources });
+
+      const hasRelated = filterRelatedSources(data.sources, activeProductId).length > 0;
+      if (autoRevealRelated && hasRelated) {
+        setRevealedRelated((prev) => new Set(prev).add(assistantIndex));
+      }
     } catch {
       addChatMessage({
         role: 'assistant',
@@ -105,25 +128,34 @@ export default function ChatWidget({ compact = false, productId: productIdProp =
             </div>
           </div>
         )}
-        {chatHistory.map((msg, i) => (
-          <div
-            key={i}
-            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
+        {chatHistory.map((msg, i) => {
+          const relatedSources = filterRelatedSources(msg.sources, activeProductId);
+          const hasRelated = msg.role === 'assistant' && relatedSources.length > 0;
+          const showCards = hasRelated && revealedRelated.has(i);
+
+          return (
             <div
-              className={`max-w-[85%] rounded-xl px-4 py-3 text-sm ${
-                msg.role === 'user'
-                  ? 'bg-accent text-white'
-                  : 'bg-surface-elevated border border-surface-border text-gray-200'
-              }`}
+              key={i}
+              className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
-              <p className="whitespace-pre-wrap">{msg.content}</p>
-              {msg.role === 'assistant' && msg.sources?.length > 0 && (
-                <RelatedProductCards sources={msg.sources} excludeProductId={activeProductId} />
-              )}
+              <div
+                className={`max-w-[85%] rounded-xl px-4 py-3 text-sm ${
+                  msg.role === 'user'
+                    ? 'bg-accent text-white'
+                    : 'bg-surface-elevated border border-surface-border text-gray-200'
+                }`}
+              >
+                <p className="whitespace-pre-wrap">{msg.content}</p>
+                {hasRelated && showCards && (
+                  <RelatedProductCards sources={msg.sources} excludeProductId={activeProductId} />
+                )}
+                {hasRelated && !showCards && (
+                  <RelatedProductsPrompt onShow={() => revealRelated(i)} />
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
         {loading && (
           <div className="flex justify-start">
             <div className="bg-surface-elevated rounded-xl px-4 py-3 text-sm text-gray-400 animate-pulse">

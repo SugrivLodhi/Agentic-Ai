@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9a3412"/>
+      <stop offset="100%" style="stop-color:#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+        <g stroke="#ffffff" stroke-width="3" fill="none" opacity="0.35">
+          <ellipse cx="340" cy="320" rx="55" ry="18"/>
+          <path d="M285 320 L285 380 Q340 400 395 380 L395 320"/>
+          <ellipse cx="460" cy="330" rx="70" ry="22"/>
+          <path d="M390 330 L390 395 Q460 420 530 395 L530 330"/>
+        </g>
+  <rect x="40" y="40" width="200" height="36" rx="18" fill="rgba(255,255,255,0.15)"/>
+  <text x="140" y="64" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Indian Classical</text>
+  <text x="400" y="420" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Professional Tabla Set</text>
+  <text x="400" y="475" text-anchor="middle" fill="#f3f4f6" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500">Bayan + Dayan</text>
+  <text x="400" y="530" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="22">Akbar Miyan</text>
+  <text x="400" y="200" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="2">Tabla</text>
+  <text x="760" y="580" text-anchor="end" fill="rgba(255,255,255,0.35)" font-family="Segoe UI, Arial, sans-serif" font-size="14">SoundForge AI Demo</text>
+</svg>

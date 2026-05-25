@@ -14,12 +14,15 @@ export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [searchResults, setSearchResults] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     api
       .getProducts({ limit: 6 })
       .then(({ data }) => setProducts(data.items))
-      .catch(console.error)
+      .catch(() =>
+        setError('Cannot load products. Start the backend: uvicorn on port 8000')
+      )
       .finally(() => setLoading(false));
   }, []);
 
@@ -69,6 +72,8 @@ export default function HomePage() {
         </div>
         {loading ? (
           <p className="text-gray-500">{t('common.loading')}</p>
+        ) : error ? (
+          <p className="text-red-400 text-sm">{error}</p>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((product) => (

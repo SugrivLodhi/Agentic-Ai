@@ -21,15 +21,21 @@ export default function ProductsPage() {
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const fetchProducts = (cat) => {
     setLoading(true);
+    setError(null);
     const params = { limit: 50 };
     if (cat) params.category = cat;
     api
       .getProducts(params)
       .then(({ data }) => setProducts(data.items))
-      .catch(console.error)
+      .catch(() =>
+        setError(
+          'Cannot load products. Make sure the backend is running on http://localhost:8000'
+        )
+      )
       .finally(() => setLoading(false));
   };
 
@@ -67,6 +73,15 @@ export default function ProductsPage() {
 
       {loading ? (
         <p className="text-gray-500">{t('common.loading')}</p>
+      ) : error ? (
+        <div className="card text-center py-10">
+          <p className="text-red-400 mb-4">{error}</p>
+          <button type="button" onClick={() => fetchProducts(category)} className="btn-primary">
+            Retry
+          </button>
+        </div>
+      ) : products.length === 0 ? (
+        <p className="text-gray-500">No products found.</p>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {products.map((product) => (

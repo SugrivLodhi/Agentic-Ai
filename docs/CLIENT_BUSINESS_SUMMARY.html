@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundForge AI — Client Business Summary</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --text: #1a1a2e;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg-soft: #f8f7ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: #fff;
+      font-size: 11pt;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 56px;
+    }
+    .cover {
+      text-align: center;
+      padding: 60px 0 48px;
+      border-bottom: 3px solid var(--primary);
+      margin-bottom: 40px;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .cover h1 {
+      font-size: 32pt;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .cover .subtitle {
+      font-size: 14pt;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .cover .meta {
+      font-size: 10pt;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 16pt;
+      color: var(--primary);
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 12pt;
+      color: var(--text);
+      margin: 20px 0 8px;
+    }
+    p { margin-bottom: 12px; color: #374151; }
+    ul { margin: 8px 0 16px 22px; color: #374151; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafafa; }
+    .highlight-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .impact-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .impact-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 10pt;
+    }
+    .impact-card span { font-size: 9.5pt; color: var(--muted); }
+    .status-ok { color: #059669; font-weight: 600; }
+    .journey {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: Consolas, monospace;
+      font-size: 9.5pt;
+      line-height: 1.8;
+      margin: 16px 0;
+      white-space: pre-line;
+    }
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 9pt;
+      color: var(--muted);
+    }
+    @media print {
+      body { font-size: 10pt; }
+      .page { padding: 24px 32px; max-width: 100%; }
+      .cover { padding: 32px 0; }
+      .cover h1 { font-size: 26pt; }
+      h2 { page-break-after: avoid; }
+      table, .highlight-box, .impact-grid { page-break-inside: avoid; }
+      @page { margin: 18mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="badge">Client Review Document</div>
+      <h1>SoundForge AI</h1>
+      <p class="subtitle">AI-Powered Musical Instrument eCommerce Platform</p>
+      <p class="meta">Business Summary for Non-Technical Stakeholders · May 2026</p>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p><strong>SoundForge AI</strong> is a modern online store demo for selling musical instruments. It combines a professional shopping website with artificial intelligence (AI) so customers can <strong>find, compare, and choose instruments more easily</strong> — even when they do not know exact product names or technical terms.</p>
+    <div class="highlight-box">
+      <strong>Bottom line:</strong> This is a working prototype ready for client demos, stakeholder review, and business presentations. It shows how AI can increase sales, reduce support costs, and improve customer confidence before purchase.
+    </div>
+
+    <h2>2. The Business Problem</h2>
+    <table>
+      <tr><th>Challenge</th><th>Business Impact</th></tr>
+      <tr><td>Customers don't know what to search for</td><td>Lost sales, visitors leave without buying</td></tr>
+      <tr><td>Too many similar products</td><td>Decision fatigue, abandoned carts</td></tr>
+      <tr><td>No expert help available 24/7</td><td>High support cost, missed sales leads</td></tr>
+      <tr><td>Static, boring product pages</td><td>Low engagement, fewer conversions</td></tr>
+      <tr><td>No personalised guidance</td><td>Wrong purchases, returns, bad reviews</td></tr>
+    </table>
+
+    <h2>3. What Has Been Built</h2>
+    <p>The platform has three integrated parts:</p>
+    <ul>
+      <li><strong>Online Shop</strong> — Browse products, view details, listen to samples, compare options</li>
+      <li><strong>Smart Search & AI Assistant</strong> — Understands questions like <em>"best guitar for beginners under ₹20,000"</em></li>
+      <li><strong>Product Intelligence</strong> — Knows specs, prices, reviews, and recommends the right instrument</li>
+    </ul>
+
+    <h2>4. Features & Business Value</h2>
+
+    <h3>Product Catalog & Storefront</h3>
+    <p>Full catalog with 10 sample instruments: Guitars, Keyboards, Drums, Strings, Studio gear, and Indian Classical instruments. Each product includes price, rating, description, specifications, and images.</p>
+    <p><strong>Value:</strong> Ready for client walkthroughs and investor demos. Professional presentation builds brand trust.</p>
+
+    <h3>Rich Product Detail Pages</h3>
+    <p>Each product page includes interactive visual preview, full specs, audio sample, customer reviews, and a built-in AI chat focused on that product.</p>
+    <p><strong>Value:</strong> Keeps customers engaged longer. Reduces uncertainty before purchase. Fewer returns.</p>
+
+    <h3>Interactive Product Preview</h3>
+    <p>Customers rotate and zoom product images — like inspecting an item in a physical store.</p>
+    <p><strong>Value:</strong> Premium shopping experience that stands out from basic catalog sites.</p>
+
+    <h3>AI Shopping Assistant</h3>
+    <p>A conversational assistant that answers questions about instruments, compares products, and suggests alternatives. It remembers the conversation, knows which product the customer is viewing, and shows <strong>clickable product cards</strong> (image, price, rating) that open product pages in a new tab.</p>
+    <div class="impact-grid">
+      <div class="impact-card"><strong>Higher conversion</strong><span>Customers guided to the right product faster</span></div>
+      <div class="impact-card"><strong>Lower support cost</strong><span>Common questions answered instantly, 24/7</span></div>
+      <div class="impact-card"><strong>Higher order value</strong><span>Upsell through comparisons and alternatives</span></div>
+      <div class="impact-card"><strong>Better satisfaction</strong><span>Personal, instant help on every page</span></div>
+    </div>
+
+    <h3>Smart Semantic Search</h3>
+    <p>Search using everyday language — e.g. <em>"warm tone acoustic for Bollywood"</em> — not exact product names.</p>
+    <p><strong>Value:</strong> Captures customers who would otherwise leave. Works like a knowledgeable sales person.</p>
+
+    <h3>Voice Search</h3>
+    <p>Customers can speak their search or question instead of typing.</p>
+    <p><strong>Value:</strong> Better mobile experience and modern, accessible interface.</p>
+
+    <h3>Product Comparison</h3>
+    <p>Side-by-side comparison of two instruments with specs and an AI-written summary of differences and recommendations.</p>
+    <p><strong>Value:</strong> Speeds decisions for serious buyers. Reduces choice paralysis.</p>
+
+    <h3>AI Recommendation Engine</h3>
+    <p>Customers enter budget, skill level, and music genre. The system suggests best matches with explanations.</p>
+    <p><strong>Value:</strong> Ideal for first-time buyers and gift purchases. Can be used in marketing campaigns.</p>
+
+    <h3>Audio Preview</h3>
+    <p>Listen to instrument samples on each product page.</p>
+    <p><strong>Value:</strong> Essential for music products — customers want to hear before they buy.</p>
+
+    <h3>English & Hindi Support</h3>
+    <p>Interface available in English and Hindi for broader Indian market reach.</p>
+
+    <h2>5. How the AI Works (Simple Explanation)</h2>
+    <p>Imagine a well-trained store assistant who has read every product manual, review, and price list:</p>
+    <ol style="margin-left:22px;margin-bottom:16px;color:#374151;">
+      <li>Customer asks a question (typing or voice)</li>
+      <li>System finds the most relevant products using smart matching</li>
+      <li>Assistant answers using real product data — no made-up facts</li>
+      <li>Customer sees related products as clickable cards to explore further</li>
+    </ol>
+    <p>The assistant works <strong>24 hours a day</strong> and handles unlimited customers simultaneously.</p>
+
+    <h2>6. Demo Product Range</h2>
+    <table>
+      <tr><th>Product</th><th>Category</th><th>Price (INR)</th></tr>
+      <tr><td>Yamaha FG800 Acoustic Guitar</td><td>Guitars</td><td>₹18,999</td></tr>
+      <tr><td>Fender Player Stratocaster</td><td>Guitars</td><td>₹74,999</td></tr>
+      <tr><td>Yamaha P-45 Digital Piano</td><td>Keyboards</td><td>₹32,999</td></tr>
+      <tr><td>Pearl Export Drum Kit</td><td>Drums</td><td>₹54,999</td></tr>
+      <tr><td>Stentor Student II Violin</td><td>Strings</td><td>₹12,499</td></tr>
+      <tr><td>Shure SM7B Microphone</td><td>Studio</td><td>₹32,999</td></tr>
+      <tr><td>Korg Minilogue XD Synth</td><td>Keyboards</td><td>₹62,999</td></tr>
+      <tr><td>Professional Tabla Set</td><td>Indian Classical</td><td>₹8,999</td></tr>
+      <tr><td>Paloma Harmonium</td><td>Indian Classical</td><td>₹14,999</td></tr>
+      <tr><td>Ibanez SR400E Bass Guitar</td><td>Guitars</td><td>₹42,999</td></tr>
+    </table>
+
+    <h2>7. Example Customer Journey</h2>
+    <div class="journey">Home → Search "keyboard for beginners"
+→ AI shows matching products
+→ Opens Yamaha P-45 detail page
+→ Listens to audio sample
+→ Asks AI: "Compare with something cheaper"
+→ AI shows alternatives with clickable cards
+→ Customer makes confident purchase decision</div>
+    <p>This journey normally requires multiple store visits or phone calls — here it happens in <strong>one online session</strong>.</p>
+
+    <h2>8. Business Outcomes</h2>
+    <table>
+      <tr><th>Area</th><th>Outcome</th></tr>
+      <tr><td>Sales & Marketing</td><td>Strong demo for pitches; AI as unique selling point (USP)</td></tr>
+      <tr><td>Customer Experience</td><td>Faster discovery, personalised guidance, fewer regrets</td></tr>
+      <tr><td>Operations</td><td>Fewer repetitive support queries; consistent product info</td></tr>
+      <tr><td>Growth</td><td>Scalable to real inventory, payments, and new regions</td></tr>
+    </table>
+
+    <h2>9. Delivery Status</h2>
+    <table>
+      <tr><th>Feature</th><th>Status</th></tr>
+      <tr><td>Product catalog (10 items)</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Listing & detail pages with images</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Interactive product preview</td><td class="status-ok">Complete</td></tr>
+      <tr><td>AI chat assistant with product context</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Clickable product cards in chat</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Semantic & voice search</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Product comparison & recommendations</td><td class="status-ok">Complete</td></tr>
+      <tr><td>Audio preview & multilingual UI</td><td class="status-ok">Complete</td></tr>
+    </table>
+
+    <h2>10. Suggested Next Steps (After Approval)</h2>
+    <ul>
+      <li>Import real product catalog and brand images</li>
+      <li>Integrate payment gateway (Razorpay, Stripe, PayU)</li>
+      <li>Add user accounts, wishlist, and order history</li>
+      <li>Admin panel to manage products without developer help</li>
+      <li>Analytics dashboard for searches, chat topics, and conversions</li>
+    </ul>
+
+    <h2>11. Conclusion</h2>
+    <p><strong>SoundForge AI</strong> transforms a musical instrument store from a static catalog into an <strong>intelligent, interactive sales platform</strong>. It delivers measurable value across sales, customer experience, and operations — and is ready to scale into a full commercial product when approved.</p>
+
+    <div class="footer">
+      <p>SoundForge AI — Client Business Summary · Prepared for stakeholder review</p>
+      <p>Demo: http://localhost:5173 · AI Assistant: http://localhost:5173/assistant</p>
+    </div>
+  </div>
+</body>
+</html>

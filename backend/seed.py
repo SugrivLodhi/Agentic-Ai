@@ -62,7 +62,7 @@ PRODUCTS = [
         "tags": ["acoustic", "beginner", "warm tone", "fingerstyle", "bollywood"],
         "rating": 4.7,
         "model_3d_url": f"{GLTF_CDN}/FlightHelmet/glTF-Binary/FlightHelmet.glb",
-        "images": [f"{IMG}/01-yamaha-guitar.jpg"],
+        "images": [f"{IMG}/01-yamaha-guitar.svg"],
     },
     {
         "name": "Fender Player Stratocaster Electric",
@@ -84,7 +84,7 @@ PRODUCTS = [
         "tags": ["electric", "rock", "blues", "intermediate", "versatile"],
         "rating": 4.8,
         "model_3d_url": f"{GLTF_CDN}/Avocado/glTF-Binary/Avocado.glb",
-        "images": [f"{IMG}/02-fender-strat.jpg"],
+        "images": [f"{IMG}/02-fender-strat.svg"],
     },
     {
         "name": "Yamaha P-45 Digital Piano",
@@ -106,7 +106,7 @@ PRODUCTS = [
         "tags": ["keyboard", "piano", "beginner", "portable", "classical"],
         "rating": 4.6,
         "model_3d_url": f"{GLTF_CDN}/Box/glTF-Binary/Box.glb",
-        "images": [f"{IMG}/03-yamaha-piano.jpg"],
+        "images": [f"{IMG}/03-yamaha-piano.svg"],
     },
     {
         "name": "Pearl Export EXX725S Drum Kit",
@@ -127,7 +127,7 @@ PRODUCTS = [
         "tags": ["drums", "rock", "live", "intermediate", "band"],
         "rating": 4.5,
         "model_3d_url": f"{GLTF_CDN}/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb",
-        "images": [f"{IMG}/04-pearl-drums.jpg"],
+        "images": [f"{IMG}/04-pearl-drums.svg"],
     },
     {
         "name": "Stentor Student II Violin",
@@ -149,7 +149,7 @@ PRODUCTS = [
         "tags": ["violin", "classical", "beginner", "meditation", "orchestral"],
         "rating": 4.4,
         "model_3d_url": f"{GLTF_CDN}/Duck/glTF-Binary/Duck.glb",
-        "images": [f"{IMG}/05-stentor-violin.jpg"],
+        "images": [f"{IMG}/05-stentor-violin.svg"],
     },
     {
         "name": "Shure SM7B Studio Microphone",
@@ -171,7 +171,7 @@ PRODUCTS = [
         "tags": ["microphone", "studio", "podcast", "vocals", "professional"],
         "rating": 4.9,
         "model_3d_url": f"{GLTF_CDN}/AntiqueCamera/glTF-Binary/AntiqueCamera.glb",
-        "images": [f"{IMG}/06-shure-mic.jpg"],
+        "images": [f"{IMG}/06-shure-mic.svg"],
     },
     {
         "name": "Korg Minilogue XD Synthesizer",
@@ -193,7 +193,7 @@ PRODUCTS = [
         "tags": ["synthesizer", "electronic", "analog", "advanced", "production"],
         "rating": 4.7,
         "model_3d_url": f"{GLTF_CDN}/SciFiHelmet/glTF-Binary/SciFiHelmet.glb",
-        "images": [f"{IMG}/07-korg-synth.jpg"],
+        "images": [f"{IMG}/07-korg-synth.svg"],
     },
     {
         "name": "Professional Tabla Set (Bayan + Dayan)",
@@ -215,7 +215,7 @@ PRODUCTS = [
         "tags": ["tabla", "indian classical", "bollywood", "percussion", "devotional"],
         "rating": 4.6,
         "model_3d_url": f"{GLTF_CDN}/WaterBottle/glTF-Binary/WaterBottle.glb",
-        "images": [f"{IMG}/08-tabla-set.jpg"],
+        "images": [f"{IMG}/08-tabla-set.svg"],
     },
     {
         "name": "Paloma Deluxe 9-Stop Harmonium",
@@ -237,7 +237,7 @@ PRODUCTS = [
         "tags": ["harmonium", "indian classical", "meditation", "ghazal", "bhajan"],
         "rating": 4.5,
         "model_3d_url": f"{GLTF_CDN}/Lantern/glTF-Binary/Lantern.glb",
-        "images": [f"{IMG}/09-harmonium.jpg"],
+        "images": [f"{IMG}/09-harmonium.svg"],
     },
     {
         "name": "Ibanez SR400E Bass Guitar",
@@ -259,7 +259,7 @@ PRODUCTS = [
         "tags": ["bass", "funk", "jazz", "intermediate", "band"],
         "rating": 4.6,
         "model_3d_url": f"{GLTF_CDN}/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
-        "images": [f"{IMG}/10-ibanez-bass.jpg"],
+        "images": [f"{IMG}/10-ibanez-bass.svg"],
     },
 ]
 

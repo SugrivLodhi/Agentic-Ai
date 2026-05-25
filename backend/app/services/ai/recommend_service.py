@@ -1,12 +1,17 @@
 """AI-powered product recommendation assistant."""
 
+import logging
+
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.config import get_settings
 from app.repositories.product_repository import ProductRepository
 from app.schemas.product import ProductResponse
 from app.schemas.recommend import RecommendRequest, RecommendResponse
 from app.services.ai.openai_factory import create_chat_llm
 from app.services.ai.qdrant_service import QdrantService
+
+logger = logging.getLogger(__name__)
 
 
 class RecommendService:
@@ -20,18 +25,21 @@ class RecommendService:
             f"Recommend instrument for {request.skill_level} player, "
             f"budget under {request.budget} INR, genre: {request.music_genre}"
         )
-        hits = self._qdrant.search(query, limit=10)
 
-        product_ids = list(dict.fromkeys(h["product_id"] for h in hits))
-        products = await self._repo.get_by_ids(session, product_ids)
+        product_ids: list[int] = []
+        try:
+            hits = self._qdrant.search(query, limit=10)
+            product_ids = list(dict.fromkeys(h["product_id"] for h in hits if h.get("product_id")))
+        except Exception as exc:
+            logger.warning("Qdrant search failed, using catalog fallback: %s", exc)
 
-        # Filter by budget and sort by rating
+        products = await self._repo.get_by_ids(session, product_ids) if product_ids else []
+
         filtered = [p for p in products if p.price <= request.budget]
         filtered.sort(key=lambda p: (p.rating, -p.price), reverse=True)
         top = filtered[:3]
 
         if not top:
-            # Fallback: get all products within budget
             all_products, _ = await self._repo.get_all(session, limit=50)
             filtered = [p for p in all_products if p.price <= request.budget]
             filtered.sort(key=lambda p: p.rating, reverse=True)

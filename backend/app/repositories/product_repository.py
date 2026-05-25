@@ -48,6 +48,8 @@ class ProductRepository:
         return result.scalar_one_or_none()
 
     async def get_by_ids(self, session: AsyncSession, product_ids: list[int]) -> list[Product]:
+        if not product_ids:
+            return []
         result = await session.execute(
             select(Product)
             .options(selectinload(Product.category), selectinload(Product.reviews))

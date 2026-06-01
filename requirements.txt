@@ -2,3 +2,8 @@ openai>=1.0.0
 python-dotenv>=1.0.0
 langchain
 langchain-community
+langgraph>=1.2.0
+langchain-openai>=1.2.0
+langgraph-checkpoint-mongodb>=0.4.0
+pymongo>=4.16.0
+pip-system-certs>=4.0
